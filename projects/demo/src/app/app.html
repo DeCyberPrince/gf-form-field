@@ -1,7 +1,29 @@
 <demo-example title="Base input">
   <gf-form-field>
-    <gf-label>Label</gf-label>
+    <gf-label>Input</gf-label>
     <input gfInput />
-    <gf-hint>Hint</gf-hint>
+  </gf-form-field>
+</demo-example>
+<demo-example title="Prefix & suffix">
+  <gf-form-field>
+    <gf-label>Amount</gf-label>
+    <span gfPrefix>$</span>
+    <input gfInput type="number" style="text-align: right" />
+    <span gfSuffix>.00</span>
+  </gf-form-field>
+  <gf-form-field>
+    <gf-label>Password</gf-label>
+    <input gfInput [type]="passwordVisible() ? 'text' : 'password'" />
+    <demo-button gfSuffix (click)="togglePassword()">
+      <demo-icon>{{ passwordVisible() ? 'visibility' : 'visibility_off' }}</demo-icon>
+    </demo-button>
+  </gf-form-field>
+</demo-example>
+
+<demo-example title="Hint">
+  <gf-form-field>
+    <gf-label>👀</gf-label>
+    <input gfInput />
+    <gf-hint>Hello, I'm Hint</gf-hint>
   </gf-form-field>
 </demo-example>

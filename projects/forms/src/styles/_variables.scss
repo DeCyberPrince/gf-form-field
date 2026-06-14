@@ -8,8 +8,9 @@
   // colors
   --soft-black: #000000cc;
   --soft-white: #ffffffcc;
-  --gray: #244a7f0f;
-  --steel: #244a7f17;
-  --gold: #ffdd2d;
-  --red: #ff291a;
+  --gray-light: oklch(96% 0 0);
+  --gray: oklch(92% 0 0);
+  --gray-dark: oklch(55.6% 0 0);
+  --amber-400: oklch(82.8% 0.189 84.429);
+  --red-500: oklch(63.7% 0.237 25.331);
 }

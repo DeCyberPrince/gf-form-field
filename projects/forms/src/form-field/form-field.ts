@@ -1,6 +1,6 @@
-import { Component, contentChild, DestroyRef, effect, inject } from '@angular/core'
+import { Component, contentChild, DestroyRef, effect, inject, signal } from '@angular/core'
 import { Hint, Label } from './components'
-import { Input } from './directives'
+import { Input, Prefix, Suffix } from './directives'
 
 @Component({
   selector: 'gf-form-field',
@@ -10,8 +10,14 @@ import { Input } from './directives'
 })
 export class FormField {
   protected label = contentChild(Label)
+  protected prefix = contentChild(Prefix)
   protected input = contentChild(Input)
+  protected suffix = contentChild(Suffix)
   protected hint = contentChild(Hint)
+
+  protected focused = signal(false)
+
+  private focusSubscription?: { unsubscribe(): void }
 
   private _destroyRef = inject(DestroyRef)
 
@@ -23,6 +29,20 @@ export class FormField {
         label.for.set(input.id())
       }
     })
-    this._destroyRef.onDestroy(() => idRef.destroy())
+    const focusRef = effect(() => {
+      const input = this.input()
+      if (!input) {
+        return
+      }
+      if (this.focusSubscription) {
+        this.focusSubscription.unsubscribe()
+      }
+      this.focusSubscription = input.focusChange.subscribe((focused) => this.focused.set(focused))
+    })
+    this._destroyRef.onDestroy(() => {
+      this.focusSubscription?.unsubscribe()
+      focusRef.destroy()
+      idRef.destroy()
+    })
   }
 }

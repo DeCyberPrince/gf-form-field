@@ -1,6 +1,6 @@
 import { Hint as GFHint, Label as GFLabel } from './components'
-import { Input as GFInput } from './directives'
+import { Input as GFInput, Prefix as GFPrefix, Suffix as GFSuffix } from './directives'
 import { FormField as GFFormField } from './form-field'
 
-export { GFFormField, GFInput, GFLabel, GFHint }
-export const GF_FORM_FIELD = [GFFormField, GFInput, GFLabel, GFHint] as const
+export { GFFormField, GFHint, GFInput, GFLabel, GFPrefix, GFSuffix }
+export const GF_FORM_FIELD = [GFFormField, GFHint, GFInput, GFLabel, GFPrefix, GFSuffix] as const

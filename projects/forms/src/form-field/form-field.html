@@ -1,7 +1,21 @@
 @if (label()) {
   <ng-content select="gf-label" />
 }
-<ng-content select="[gfInput]" />
+<div class="input-container" [attr.data-focused]="focused() ? '' : null">
+  @if (prefix()) {
+    <div class="prefix">
+      <ng-content select="[gfPrefix]" />
+    </div>
+  }
+  <div class="input">
+    <ng-content select="[gfInput]" />
+  </div>
+  @if (suffix()) {
+    <div class="suffix">
+      <ng-content select="[gfSuffix]" />
+    </div>
+  }
+</div>
 @if (hint()) {
   <ng-content select="gf-hint" />
 }
