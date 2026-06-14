@@ -1,0 +1,7 @@
+@if (label()) {
+  <ng-content select="gf-label" />
+}
+<ng-content select="[gfInput]" />
+@if (hint()) {
+  <ng-content select="gf-hint" />
+}

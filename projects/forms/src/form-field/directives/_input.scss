@@ -1,0 +1,27 @@
+input[gfInput] {
+  font-family: inherit;
+  display: flex;
+  width: 100%;
+  padding: var(--offset-s) var(--offset-s);
+  transition: {
+    property: background-color, border-color;
+    duration: 0.15s;
+    timing-function: ease-in-out;
+  }
+  border-width: 1px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: 0.3rem;
+  outline: none;
+  background-color: var(--gray);
+  appearance: none;
+
+  &:hover {
+    background-color: var(--steel);
+  }
+
+  &:focus {
+    border-color: var(--gold);
+    background-color: #fff;
+  }
+}
