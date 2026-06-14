@@ -21,18 +21,47 @@
   border-style: solid;
   border-color: transparent;
   border-radius: 0.3rem;
-  background-color: var(--gray-light);
+  background-color: var(--gray-background);
 
-  &:hover {
-    background-color: var(--gray);
+  &[data-disabled] {
+    pointer-events: none;
+    opacity: 0.5;
   }
 
   &[data-focused] {
-    border-color: var(--amber-400);
+    border-color: var(--gold-background);
     background-color: #fff;
+  }
+
+  &[data-readonly] {
+    background-color: #fff;
+    border-color: var(--gray-background);
+  }
+
+  &:hover:not([data-disabled]):not([data-readonly]):not([data-focused]) {
+    background-color: var(--gray-hover-background);
+    &[data-invalid] {
+      background-color: var(--error-hover-background);
+    }
+  }
+
+  &[data-invalid] {
+    background-color: var(--error-background);
+    &[data-focused] {
+      border-color: var(--error);
+      background-color: #fff;
+    }
   }
 
   .input {
     flex-grow: 1;
   }
+}
+
+.errors {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8em;
+  color: var(--error);
+  padding: 0 0.5rem;
 }

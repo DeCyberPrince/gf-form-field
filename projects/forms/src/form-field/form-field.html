@@ -1,7 +1,13 @@
 @if (label()) {
   <ng-content select="gf-label" />
 }
-<div class="input-container" [attr.data-focused]="focused() ? '' : null">
+<div
+  class="input-container"
+  [attr.data-focused]="focused() ? '' : null"
+  [attr.data-disabled]="disabled ? '' : null"
+  [attr.data-readonly]="readonly ? '' : null"
+  [attr.data-invalid]="invalid ? '' : null"
+>
   @if (prefix()) {
     <div class="prefix">
       <ng-content select="[gfPrefix]" />
@@ -16,6 +22,15 @@
     </div>
   }
 </div>
+@if (errors().length > 0) {
+  <div class="errors">
+    @for (error of errors(); track error.key()) {
+      <ng-container
+        *ngTemplateOutlet="error.templateRef; context: { $implicit: error.metadata }"
+      ></ng-container>
+    }
+  </div>
+}
 @if (hint()) {
   <ng-content select="gf-hint" />
 }

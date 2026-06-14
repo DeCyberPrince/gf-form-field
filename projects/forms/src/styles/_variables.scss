@@ -6,11 +6,17 @@
   --offset-l: 1rem;
 
   // colors
-  --soft-black: #000000cc;
-  --soft-white: #ffffffcc;
-  --gray-light: oklch(96% 0 0);
-  --gray: oklch(92% 0 0);
-  --gray-dark: oklch(55.6% 0 0);
-  --amber-400: oklch(82.8% 0.189 84.429);
-  --red-500: oklch(63.7% 0.237 25.331);
+  --text: #000000cc;
+  --text-pale: #0000008a;
+
+  --gold-background: #ffdd2d;
+  --gold-hover-background: #ffcd33;
+  --gold-active-background: #fab619;
+
+  --error: #f52222;
+  --error-background: #f5222224;
+  --error-hover-background: #f522223d;
+
+  --gray-background: #244a7f0f;
+  --gray-hover-background: #244a7f17;
 }

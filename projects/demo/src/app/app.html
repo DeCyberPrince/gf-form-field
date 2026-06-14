@@ -3,6 +3,24 @@
     <gf-label>Input</gf-label>
     <input gfInput />
   </gf-form-field>
+  <gf-form-field>
+    <gf-label>With placeholder</gf-label>
+    <input gfInput placeholder="@placeholder" />
+  </gf-form-field>
+</demo-example>
+<demo-example title="States">
+  <gf-form-field>
+    <gf-label>Base</gf-label>
+    <input gfInput placeholder="@placeholder" />
+  </gf-form-field>
+  <gf-form-field>
+    <gf-label>Disabled</gf-label>
+    <input gfInput disabled ngModel="Disabled" />
+  </gf-form-field>
+  <gf-form-field>
+    <gf-label>Read only</gf-label>
+    <input gfInput readonly ngModel="Read only" />
+  </gf-form-field>
 </demo-example>
 <demo-example title="Prefix & suffix">
   <gf-form-field>
@@ -19,11 +37,34 @@
     </demo-button>
   </gf-form-field>
 </demo-example>
-
-<demo-example title="Hint">
+<demo-example title="Hint & Validation">
   <gf-form-field>
     <gf-label>👀</gf-label>
     <input gfInput />
     <gf-hint>Hello, I'm Hint</gf-hint>
   </gf-form-field>
+  <gf-form-field>
+    <gf-label>E-mail</gf-label>
+    <input gfInput [formControl]="email" />
+    <ng-container *gfError="'email'">Value mast be correct e-mail address!</ng-container>
+  </gf-form-field>
+  <gf-form-field>
+    <gf-label>Password</gf-label>
+    <input gfInput [formControl]="password" [type]="passwordVisible() ? 'text' : 'password'" />
+    <demo-button gfSuffix (click)="togglePassword()">
+      <demo-icon>{{ passwordVisible() ? 'visibility' : 'visibility_off' }}</demo-icon>
+    </demo-button>
+    <ng-container *gfError="'required'">Password is required!</ng-container>
+    <ng-container *gfError="'minlength'; let meta">
+      Password required at least {{ meta['requiredLength'] }} symbols
+    </ng-container>
+    <ng-container *gfError="'maxlength'; let meta">
+      Password can't be more than {{ meta['requiredLength'] }} symbols, current length:
+      {{ meta['actualLength'] }}
+    </ng-container>
+  </gf-form-field>
 </demo-example>
+
+<!--
+TODO: INPUT ERROR BORDER & BG
+-->

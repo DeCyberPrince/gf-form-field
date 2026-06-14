@@ -18,9 +18,9 @@ import { Component } from '@angular/core'
         outline: none;
         border: none;
         background-color: transparent;
-         padding: var(--offset-xs);
+        padding: var(--offset-xs);
         text-align: center;
-        color: var(--soft-black);
+        color: var(--text);
         border-radius: var(--offset-xs);
         transition: {
           property: background-color;
@@ -28,11 +28,11 @@ import { Component } from '@angular/core'
         }
 
         &:hover {
-          background-color: var(--gray);
+          background-color: var(--gray-hover-background);
         }
-        
+
         &:active {
-          background-color: var(--gray-light);
+          background-color: var(--gray-background);
         }
       }
     }
